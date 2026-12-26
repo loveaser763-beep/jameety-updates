@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تموين برو — تحميل تطبيق إدارة محلات التموين</title>
+<meta name="description" content="تحميل تطبيق تموين برو للأندرويد: سجل المبيعات اليومي، الجرد الشهري، المخزون، الديون، الخزينة، الملخص الشهري وتقارير PDF — يعمل بدون إنترنت.">
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<!-- Open Graph / واتساب وفيسبوك وتيليجرام -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="تموين برو">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://loveaser763-beep.github.io/jameety-updates/">
+<meta property="og:title" content="تموين برو — نظام إدارة محلات التموين">
+<meta property="og:description" content="حمّل تطبيق تموين برو للأندرويد: مبيعات يومية، جرد شهري، مخزون، ديون، خزينة، ملخص شهري وتقارير PDF. يعمل بدون إنترنت.">
+<meta property="og:image" content="https://loveaser763-beep.github.io/jameety-updates/og-image.jpg">
+<meta property="og:image:secure_url" content="https://loveaser763-beep.github.io/jameety-updates/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تموين برو — تطبيق إدارة محلات التموين">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تموين برو — نظام إدارة محلات التموين">
+<meta name="twitter:description" content="حمّل تطبيق تموين برو للأندرويد: مبيعات يومية، جرد شهري، مخزون، ديون، خزينة، ملخص شهري وتقارير PDF.">
+<meta name="twitter:image" content="https://loveaser763-beep.github.io/jameety-updates/og-image.jpg">
+
+<style>
+@font-face { font-family: "Cairo"; src: url("fonts/Cairo-Variable.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Almarai"; src: url("fonts/Almarai-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Almarai"; src: url("fonts/Almarai-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root {
+  --bg: #070d19;
+  --bg2: #0c1628;
+  --card: #101d35;
+  --line: rgba(233, 195, 94, .22);
+  --gold: #e9c35e;
+  --gold2: #f7dd8f;
+  --text: #eef2f8;
+  --muted: #9fb0c8;
+  --green: #22b573;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Cairo", "Almarai", "Segoe UI", Tahoma, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(233, 195, 94, .18), transparent 60%),
+    radial-gradient(760px 520px at 5% 15%, rgba(34, 181, 115, .16), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  min-height: 100vh;
+  line-height: 1.8;
+}
+.wrap { width: min(1080px, 92vw); margin: 0 auto; }
+
+header.top { padding: 22px 0; }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+.brand img { width: 46px; height: 46px; border-radius: 12px; }
+.brand b { font-family: "Almarai", "Cairo", sans-serif; font-size: 20px; letter-spacing: .2px; }
+.pill {
+  font-size: 13px; color: var(--gold2); border: 1px solid var(--line);
+  background: rgba(233, 195, 94, .08); padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+}
+
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; padding: 28px 0 44px; }
+.hero h1 { font-family: "Almarai", "Cairo", sans-serif; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.25; margin: 0 0 14px; }
+.hero h1 span { color: var(--gold); }
+.hero p.lead { color: var(--muted); font-size: clamp(16px, 1.8vw, 19px); margin: 0 0 26px; max-width: 56ch; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.btn-dl {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  background: linear-gradient(135deg, #e9c35e, #c9982b);
+  color: #1b1404; font-weight: 800; font-size: 19px; padding: 15px 30px; border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(233, 195, 94, .28), inset 0 1px 0 rgba(255,255,255,.45);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-dl:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(233, 195, 94, .36); }
+.btn-dl svg { width: 22px; height: 22px; }
+.meta { color: var(--muted); font-size: 14px; }
+.meta b { color: var(--text); font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
+.chips li { font-size: 13.5px; color: #d8e2f1; background: rgba(16, 29, 53, .85); border: 1px solid rgba(159, 176, 200, .18); padding: 6px 13px; border-radius: 999px; }
+.chips li::before { content: "✓"; color: var(--green); margin-left: 7px; font-weight: 800; }
+
+.hero-art { position: relative; display: flex; justify-content: center; }
+.hero-art::before {
+  content: ""; position: absolute; inset: 6% 8%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 195, 94, .32), rgba(233, 195, 94, 0) 68%);
+  filter: blur(8px);
+}
+.hero-art img { position: relative; width: min(390px, 78vw); height: auto; border-radius: 30px; filter: drop-shadow(0 26px 44px rgba(0, 0, 0, .5)); }
+
+section { padding: 30px 0; }
+h2.sec { font-family: "Almarai", "Cairo", sans-serif; font-size: clamp(22px, 2.8vw, 30px); margin: 0 0 6px; }
+p.sec-sub { color: var(--muted); margin: 0 0 22px; }
+
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.feat {
+  background: linear-gradient(180deg, rgba(19, 33, 58, .95), rgba(13, 23, 42, .95));
+  border: 1px solid rgba(159, 176, 200, .14); border-radius: 18px; padding: 18px 18px 16px;
+}
+.feat .ico { font-size: 26px; line-height: 1; display: block; margin-bottom: 10px; }
+.feat h3 { font-size: 17px; margin: 0 0 6px; font-weight: 800; }
+.feat p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
+.shot { text-align: center; }
+.shot img { width: 100%; height: auto; border-radius: 22px; border: 1px solid rgba(233, 195, 94, .25); box-shadow: 0 16px 34px rgba(0, 0, 0, .45); display: block; }
+.shot span { display: block; margin-top: 10px; color: var(--muted); font-size: 13.5px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: st; }
+.step { background: rgba(16, 29, 53, .8); border: 1px solid rgba(159, 176, 200, .14); border-radius: 18px; padding: 18px; position: relative; }
+.step b { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; font-size: 16px; }
+.step b i {
+  font-style: normal; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(233, 195, 94, .14); color: var(--gold); border: 1px solid var(--line); font-weight: 800; font-size: 14px;
+}
+.step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.creds {
+  margin-top: 14px; padding: 18px 20px; border-radius: 18px;
+  background: rgba(16, 29, 53, .85); border: 1px dashed rgba(233, 195, 94, .5);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px;
+}
+.creds .ttl { width: 100%; text-align: center; color: var(--gold2); font-weight: 800; font-size: 17px; }
+.creds .cred { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
+.creds .cred b {
+  color: var(--text); background: rgba(233, 195, 94, .10); border: 1px solid var(--line);
+  padding: 2px 14px; border-radius: 10px; font-weight: 800; font-size: 16px;
+}
+.creds .note { width: 100%; text-align: center; color: var(--muted); font-size: 13px; }
+
+.final { margin: 26px 0 10px; padding: 26px; border-radius: 24px; text-align: center;
+  background: linear-gradient(135deg, rgba(233, 195, 94, .14), rgba(34, 181, 115, .10));
+  border: 1px solid var(--line); }
+.final h2 { font-family: "Almarai", "Cairo", sans-serif; margin: 0 0 6px; font-size: clamp(22px, 2.8vw, 28px); }
+.final p { color: var(--muted); margin: 0 0 18px; }
+
+footer { padding: 26px 0 34px; color: var(--muted); font-size: 13.5px; text-align: center; }
+footer b { color: var(--gold2); }
+
+@media (max-width: 960px) {
+  .features { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 8px; }
+  .hero p.lead { margin-inline: auto; }
+  .cta-row, .chips { justify-content: center; }
+  .hero-art { order: -1; }
+  .hero-art img { width: min(300px, 70vw); }
+  .shots { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .features { grid-template-columns: 1fr; }
+  .top-in { flex-direction: column; }
+  .btn-dl { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#">
+      <img src="icon.png" alt="شعار تموين برو">
+      <b>تموين برو</b>
+    </a>
+    <span class="pill">تطبيق أندرويد · يعمل بدون إنترنت</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>نظام إدارة <span>محلات التموين</span> في جيبك</h1>
+        <p class="lead">تطبيق «تموين برو» لمتابعة المبيعات اليومية، الجرد الشهري، المخزون، الديون، الخزينة، والملخص الشهري — بحسابات دقيقة وتقارير جاهزة للطباعة، وبدون الحاجة لإنترنت.</p>
+        <div class="cta-row">
+          <a class="btn-dl" id="downloadBtn" href="https://github.com/loveaser763-beep/jameety-updates/releases/latest/download/jameety-pro.apk" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+            تحميل التطبيق (APK)
+          </a>
+          <div class="meta">أحدث إصدار: <b id="ver">1.46</b> · الحجم حوالي 4.9 ميجا</div>
+        </div>
+        <ul class="chips">
+          <li>يعمل بدون إنترنت</li>
+          <li>بياناتك محفوظة على جهازك</li>
+          <li>يعمل على أندرويد</li>
+          <li>متابعة العميل · تحديثات مستمرة</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <img src="logo.png" alt="تموين برو — نظام إدارة محلات التموين">
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="sec">كل اللي تحتاجه محلات التموين في مكان واحد</h2>
+      <p class="sec-sub">واجهة عربية بسيطة مصممة لتناسب الاستخدام اليومي في المحل.</p>
+      <div class="features">
+        <div class="feat"><span class="ico">🧾</span><h3>سجل المبيعات اليومي</h3><p>تسجيل الجلسات والبطاقات والدعم النقدي والاستعاضات، مع تعديل أي يوم بسهولة.</p></div>
+        <div class="feat"><span class="ico">📋</span><h3>الجرد الشهري</h3><p>جرد منظم للأصناف والكميات وتقارير شهرية جاهزة للمراجعة.</p></div>
+        <div class="feat"><span class="ico">📦</span><h3>المخزون والتقفيلة</h3><p>متابعة الأصناف والكميات وعمليات التقفيلة بدقة.</p></div>
+        <div class="feat"><span class="ico">💰</span><h3>الديون والخزينة</h3><p>حسابات العملاء والموردين وحركة الخزينة والسداد في مكان واحد.</p></div>
+        <div class="feat"><span class="ico">📊</span><h3>الملخص الشهري</h3><p>إجماليات دقيقة لكل شهر مع فلترة بالفترة الزمنية ومقارنة الأرباح.</p></div>
+        <div class="feat"><span class="ico">🖨️</span><h3>تقارير PDF</h3><p>طباعة وتصدير الفواتير والتقارير لمشاركتها أو حفظها.</p></div>
+        <div class="feat"><span class="ico">🔄</span><h3>متابعة وتحديثات مستمرة</h3><p>تحديثات دورية للبرنامج ومتابعة مستمرة لأي ملاحظات أو طلبات.</p></div>
+        <div class="feat"><span class="ico">🔐</span><h3>نسخ احتياطي وأمان</h3><p>حفظ واسترجاع نسخة من البيانات، وحماية إضافية بقفل البصمة.</p></div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2 class="sec">لقطات من البرنامج</h2>
+      <p class="sec-sub">شكل التطبيق جوه الموبايل.</p>
+      <div class="shots">
+        <div class="shot"><img src="screenshots/home.jpg" alt="الشاشة الرئيسية لتطبيق تموين برو"><span>الشاشة الرئيسية</span></div>
+        <div class="shot"><img src="screenshots/sales.jpg" alt="سجل المبيعات اليومي"><span>المبيعات اليومية</span></div>
+        <div class="shot"><img src="screenshots/summary.jpg" alt="الملخص الشهري"><span>الملخص الشهري</span></div>
+        <div class="shot"><img src="screenshots/debts.jpg" alt="الديون"><span>الديون</span></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 class="sec">طريقة التثبيت</h2>
+      <p class="sec-sub">3 خطوات بس وهيبقى التطبيق جاهز على تليفونك.</p>
+      <div class="steps">
+        <div class="step"><b><i>1</i> حمّل ملف الـAPK</b><p>اضغط زر «تحميل التطبيق» فوق وانتظر ما ينزل الملف.</p></div>
+        <div class="step"><b><i>2</i> اسمح بالتثبيت</b><p>لو أندرويد سأل عن السماح بالتثبيت من مصادر غير معروفة، اضغط «سماح».</p></div>
+        <div class="step"><b><i>3</i> ثبّت فوق القديم</b><p>لو التطبيق متثبت عندك قبل كده، ثبّته من غير إلغاء التثبيت عشان بياناتك تفضل موجودة.</p></div>
+      </div>
+      <div class="creds" aria-label="بيانات الدخول الافتراضية">
+        <div class="ttl">🔑 بيانات الدخول للتطبيق</div>
+        <div class="cred"><span>اسم المستخدم:</span> <b>الكابتن</b></div>
+        <div class="cred"><span>كلمة السر:</span> <b dir="ltr">12345678</b></div>
+        <div class="note">تقدر تغيّر كلمة السر من داخل التطبيق: الإعدادات ← إدارة المستخدمين.</div>
+      </div>
+    </section>
+
+    <div class="final">
+      <h2>جاهز تجرب تموين برو؟</h2>
+      <p>حمّل أحدث إصدار مباشرة من اللينك الرسمي.</p>
+      <a class="btn-dl" href="https://github.com/loveaser763-beep/jameety-updates/releases/latest/download/jameety-pro.apk" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+        تحميل التطبيق (APK)
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><b>تموين برو</b> — نظام إدارة محلات التموين · تطبيق أندرويد يعمل بدون إنترنت</div>
+</footer>
+
+<script>
+// تحديث رقم الإصدار من latest.json لو الشبكة متاحة (الفشل مش بيأثر على التحميل)
+(function () {
+  var el = document.getElementById("ver");
+  if (!el || !window.fetch) return;
+  fetch("https://raw.githubusercontent.com/loveaser763-beep/jameety-updates/main/latest.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.version) el.textContent = String(j.version); })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
